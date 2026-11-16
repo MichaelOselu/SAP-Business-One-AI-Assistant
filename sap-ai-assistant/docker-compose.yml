@@ -1,0 +1,16 @@
+services:
+  mike:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: backend/.env
+    environment:
+      APP_ENV: production
+      DOCS_ENABLED: "false"
+    ports:
+      - "8000:8000"
+    volumes:
+      - mike-data:/srv/app/data
+    restart: unless-stopped
+volumes:
+  mike-data:

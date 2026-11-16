@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIKE · SAP Business One assistant</title>
+<meta name="description" content="MIKE, the AI assistant for SAP Business One">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12l15-8-6 17-3-7z"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/></symbol>
+    <symbol id="i-both" viewBox="0 0 24 24"><path d="M3 7h9M3 12h6M3 17h9"/><path d="M15 9.5l-2.5 2v0l2.5 2"/><path d="M17 8a5 5 0 0 1 0 8M20 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16zM13 7l4 4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></symbol>
+    <symbol id="i-hands" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0M3 12v4a2 2 0 0 0 2 2h1v-6H5M21 12v4a2 2 0 0 1-2 2h-1v-6h1"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ LOGIN ============ -->
+<section id="login" class="hidden">
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <div class="logo"><div class="logo-mark">M</div><div><b>MIKE</b><span>SAP Business One assistant</span></div></div>
+    <p class="muted" style="margin:18px 0 0">Sign in to ask MIKE about your company's live SAP data.</p>
+    <label for="u">Username</label>
+    <input id="u" type="text" autocomplete="username" required autofocus>
+    <label for="p">Password</label>
+    <input id="p" type="password" autocomplete="current-password" required>
+    <div class="err" id="loginErr" role="alert"></div>
+    <button class="btn primary" style="width:100%;justify-content:center;margin-top:10px;padding:11px" id="loginBtn">Sign in</button>
+  </form>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <aside id="sidebar" aria-label="Sidebar">
+    <div class="side-top">
+      <div class="logo"><div class="logo-mark">M</div><div><b>MIKE</b><span>SAP Business One assistant</span></div></div>
+      <button class="btn primary" id="newChat"><svg><use href="#i-plus"/></svg> New chat</button>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-view="chat" class="active"><svg><use href="#i-chat"/></svg> Chat</button>
+      <button data-view="dashboard" data-perm="analytics"><svg><use href="#i-dash"/></svg> Dashboard</button>
+      <button data-view="reports" data-perm="analytics"><svg><use href="#i-table"/></svg> Reports</button>
+      <button data-view="proposals"><svg><use href="#i-doc"/></svg> Proposals <span class="badge hidden" id="propBadge">0</span></button>
+      <button data-view="audit" data-perm="audit:view"><svg><use href="#i-shield"/></svg> Audit log</button>
+      <button data-view="users" data-perm="users:manage"><svg><use href="#i-users"/></svg> Users</button>
+    </nav>
+    <div class="side-section">Conversations</div>
+    <div class="search"><input type="search" id="convoSearch" placeholder="Search conversations" aria-label="Search conversations"></div>
+    <div id="convos"></div>
+    <div class="side-foot">
+      <div class="status-row" id="sapStatus" title="Connection to SAP"><span class="dot"></span><span>Checking SAP…</span></div>
+      <div class="user-row">
+        <div class="avatar" id="avatar">?</div>
+        <div class="who"><b id="whoName">-</b><span id="whoRole">-</span></div>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"><svg><use href="#i-sun"/></svg></button>
+        <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+      </div>
+      <button class="btn small" id="logout" style="justify-content:center">Sign out</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main>
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+      <h1 id="title">New chat</h1>
+      <div class="speaking hidden" id="speaking"><span class="wave"><i></i><i></i><i></i><i></i></span><span>Speaking</span>
+        <button class="icon-btn" id="stopSpeak" title="Stop speaking" aria-label="Stop speaking"><svg><use href="#i-stop"/></svg></button></div>
+      <div class="seg" role="group" aria-label="How MIKE answers" id="modeSeg">
+        <button data-mode="text" title="Answers appear as text"><svg><use href="#i-text"/></svg><span>Written</span></button>
+        <button data-mode="voice" title="Answers are spoken"><svg><use href="#i-speaker"/></svg><span>Spoken</span></button>
+        <button data-mode="both" title="Spoken and written"><svg><use href="#i-both"/></svg><span>Both</span></button>
+      </div>
+    </header>
+
+    <section class="view" id="chatView">
+      <div id="log" aria-live="polite"><div class="log-in" id="logIn"></div></div>
+      <div class="composer">
+        <div class="composer-in">
+          <div class="listen-banner" id="listenBanner"><svg width="18" height="18" style="stroke:currentColor;fill:none;stroke-width:2"><use href="#i-mic"/></svg><span>Listening…</span><span class="live" id="liveText"></span>
+            <button class="btn small" id="cancelListen">Cancel</button></div>
+          <div class="box">
+            <textarea id="input" rows="1" placeholder="Ask MIKE anything about your SAP data…" aria-label="Message"></textarea>
+            <button class="icon-btn mic live-btn" id="live" title="Talk with MIKE: a voice conversation you can interrupt" aria-label="Talk with MIKE"><svg><use href="#i-wave"/></svg></button>
+            <button class="icon-btn mic" id="hands" title="Hands-free conversation (MIKE listens again after answering)" aria-label="Hands-free mode"><svg><use href="#i-hands"/></svg></button>
+            <button class="icon-btn mic" id="mic" title="Speak (Alt+M)" aria-label="Speak your question"><svg><use href="#i-mic"/></svg></button>
+            <button class="icon-btn send" id="send" title="Send" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+          </div>
+          <div class="hint" id="hint">Enter to send · Shift+Enter for a new line · MIKE reads live SAP data and cannot change it without your approval</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="dashboardView"><div class="pad" id="dashBody"></div></section>
+    <section class="view hidden" id="reportsView"><div class="pad rp-pad" id="repBody"></div></section>
+    <section class="view hidden" id="proposalsView"><div class="pad" id="propBody"></div></section>
+    <section class="view hidden" id="auditView"><div class="pad" id="auditBody"></div></section>
+    <section class="view hidden" id="usersView"><div class="pad" id="usersBody"></div></section>
+  </main>
+</div>
+
+<!-- ============ SETTINGS ============ -->
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <div class="dlg-h"><h3 id="settingsTitle">Settings</h3><button class="icon-btn" id="closeSettings" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="dlg-b">
+    <label for="setMode">How should MIKE answer?</label>
+    <select id="setMode"><option value="text">Written only</option><option value="voice">Spoken only</option><option value="both">Spoken and written</option></select>
+
+    <div class="row">
+      <div><label for="setLang">Language (speaking &amp; listening)</label>
+        <select id="setLang">
+          <option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="en-KE">English (Kenya)</option>
+          <option value="en-ZA">English (South Africa)</option><option value="sw-KE">Kiswahili</option><option value="fr-FR">Français</option>
+          <option value="de-DE">Deutsch</option><option value="es-ES">Español</option><option value="pt-PT">Português</option>
+          <option value="it-IT">Italiano</option><option value="ar-SA">العربية</option><option value="hi-IN">हिन्दी</option>
+          <option value="zh-CN">中文</option>
+        </select></div>
+      <div><label for="setVoice">Browser voice (backup)</label><select id="setVoice"></select></div>
+    </div>
+    <label for="setNVoice">MIKE's voice (natural, human)</label>
+    <select id="setNVoice"></select>
+    <div class="row">
+      <div><label for="setPause">I'm done talking after a pause of</label>
+        <select id="setPause"><option value="700">0.7 s (quick)</option><option value="1000">1 s (normal)</option><option value="1400">1.4 s (patient)</option><option value="1900">1.9 s (slow talker)</option></select></div>
+    </div>
+    <div class="switch"><div>Let me interrupt MIKE by speaking<small>Works best with headphones; on speakers, turn off if MIKE hears himself.</small></div><input type="checkbox" id="setBarge"></div>
+    <label for="setRate">Speaking speed: <span id="rateVal">1.0</span>×</label>
+    <input id="setRate" type="range" min="0.6" max="1.6" step="0.1" value="1">
+
+    <div class="switch"><div>Send automatically after I speak<small>Off: the words appear in the box so you can edit them first.</small></div><input type="checkbox" id="setAuto"></div>
+    <div class="switch"><div>Only react when I say "Mike"<small>In hands-free mode, ignore speech that does not contain the name.</small></div><input type="checkbox" id="setWake"></div>
+    <div class="switch"><div>Theme</div>
+      <select id="setTheme" style="width:auto"><option value="auto">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="testVoice"><svg><use href="#i-speaker"/></svg> Test voice</button>
+      <span class="muted" id="voiceSupport" style="font-size:13px"></span></div>
+  </div>
+</dialog>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script src="charts.js"></script>
+<script src="voice.js"></script>
+<script src="live.js"></script>
+<script src="reports.js"></script>
+<script src="dashboards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
